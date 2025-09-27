@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartDoc AI - Document Analysis Platform</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1>🤖 SmartDoc AI</h1>
+        <p>AI-Powered Document Verification for Accuracy and Efficiency</p>
+    </header>
+
+    <div class="main-container">
+        <div class="left-panel">
+            <div class="search-section">
+                <h2>📄 Document Upload</h2>
+                
+                <div class="file-upload" id="fileUpload">
+                    <div class="upload-icon">📁</div>
+                    <div class="upload-text">Drop your document here</div>
+                    <div class="upload-subtext">or click to browse files</div>
+                    <div class="upload-subtext">Supports PDF, DOC, DOCX, TXT</div>
+                </div>
+                
+                <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt" />
+                
+                <button class="analyze-btn" id="analyzeBtn" disabled>
+                    🔍 Analyze Document
+                </button>
+                
+                <div class="examples-section">
+                    <h3>📋 Quick Examples</h3>
+                    <div class="example-buttons">
+                        <button class="example-btn" onclick="analyzeExample('resume')">
+                            📝 Resume Analyzer
+                            <div class="example-desc">
+                                ATS scoring, skills analysis, format check
+                            </div>
+                        </button>
+                        
+                        <button class="example-btn" onclick="analyzeExample('school')">
+                            🏫 School Circular Analyzer
+                            <div class="example-desc">
+                                Policy compliance, clarity assessment
+                            </div>
+                        </button>
+                        
+                        <button class="example-btn" onclick="analyzeExample('legal')">
+                            ⚖️ Legal Document Checker
+                            <div class="example-desc">
+                                Compliance validation, risk assessment
+                            </div>
+                        </button>
+                        
+                        <button class="example-btn" onclick="analyzeExample('report')">
+                            📊 Business Report Analyzer
+                            <div class="example-desc">
+                                Quality metrics, bias detection
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="analysis-section">
+                <h2>🔍 Analysis Results</h2>
+                
+                <div id="welcomeMessage">
+                    <div class="welcome-content">
+                        <div class="welcome-icon">🎯</div>
+                        <h3>Welcome to SmartDoc AI</h3>
+                        <p>Upload a document or try our quick examples to get started with AI-powered analysis</p>
+                    </div>
+                </div>
+                
+                <div id="loadingState" class="loading hidden">
+                    <div class="spinner"></div>
+                    <div>Analyzing document with AI...</div>
+                    <div class="loading-subtext">
+                        Processing emotions, ATS compatibility, and quality metrics
+                    </div>
+                </div>
+                
+                <div id="analysisResults" class="analysis-content">
+                    <div class="document-info">
+                        <h4>📋 Document Information</h4>
+                        <div class="document-meta">
+                            <div><strong>Type:</strong> <span id="docType">-</span></div>
+                            <div><strong>Size:</strong> <span id="docSize">-</span></div>
+                            <div><strong>Words:</strong> <span id="wordCount">-</span></div>
+                            <div><strong>Analyzed:</strong> <span id="analyzeTime">-</span></div>
+                        </div>
+                    </div>
+
+                    <div class="score-cards">
+                        <div class="score-card ats-card">
+                            <div class="score-value ats-score" id="atsScore">87%</div>
+                            <div class="score-label">ATS Compatibility</div>
+                        </div>
+                        <div class="score-card emotion-card">
+                            <div class="score-value emotion-score" id="emotionScore">Positive</div>
+                            <div class="score-label">Overall Tone</div>
+                        </div>
+                        <div class="score-card importance-card">
+                            <div class="score-value importance-score" id="importanceScore">92%</div>
+                            <div class="score-label">Document Importance</div>
+                        </div>
+                        <div class="score-card quality-card">
+                            <div class="score-value quality-score" id="qualityScore">A+</div>
+                            <div class="score-label">Quality Grade</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>📊 Analysis Breakdown</h3>
+                        <canvas id="analysisChart" width="400" height="200"></canvas>
+                    </div>
+
+                    <div class="analysis-details">
+                        <h3>✅ ATS Analysis</h3>
+                        <ul class="insights-list" id="atsInsights"></ul>
+                    </div>
+
+                    <div class="analysis-details">
+                        <h3>😊 Emotion Analysis</h3>
+                        <ul class="insights-list" id="emotionInsights"></ul>
+                    </div>
+
+                    <div class="analysis-details">
+                        <h3>🎯 Quality Insights</h3>
+                        <ul class="insights-list" id="qualityInsights"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
